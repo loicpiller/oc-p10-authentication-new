@@ -28,7 +28,7 @@ class TacheType extends AbstractType
             ->add('employe', EntityType::class, [
                 'class' => Employe::class,
                 'choice_label' => function (Employe $employe): string {
-                    return $employe->getPrenom() . ' ' . $employe->getNom();
+                    return $employe->getPrenom().' '.$employe->getNom();
                 },
                 'choices' => $options['projet']->getEmployes(),
                 'label' => 'Membre',
@@ -44,6 +44,5 @@ class TacheType extends AbstractType
             'projet' => null,
         ]);
         $resolver->setAllowedTypes('projet', 'App\Entity\Projet');
-
     }
 }

@@ -19,7 +19,7 @@ class ProjetType extends AbstractType
             ->add('employes', EntityType::class, [
                 'class' => Employe::class,
                 'choice_label' => function (Employe $employe): string {
-                    return $employe->getPrenom() . ' ' . $employe->getNom();
+                    return $employe->getPrenom().' '.$employe->getNom();
                 },
                 'multiple' => true,
                 'label' => 'Inviter des membres',

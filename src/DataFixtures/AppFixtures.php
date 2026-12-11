@@ -23,12 +23,12 @@ class AppFixtures extends Fixture
         $doing = new Statut();
         $doing->setLibelle('Doing');
         $manager->persist($doing);
-        
+
         $done = new Statut();
         $done->setLibelle('Done');
         $manager->persist($done);
 
-        
+
         // Création des employés
         $employe1 = new Employe();
         $employe1->setNom('Dillon')

@@ -18,9 +18,7 @@ class ProjetController extends AbstractController
         private ProjetRepository $projetRepository,
         private StatutRepository $statutRepository,
         private EntityManagerInterface $entityManager,
-    )
-    {
-
+    ) {
     }
 
     #[Route('/', name: 'app_projets')]
@@ -37,16 +35,17 @@ class ProjetController extends AbstractController
 
     #[Route('/projets/ajouter', name: 'app_projet_add')]
     public function ajouterProjet(Request $request): Response
-    {  
+    {
         $projet = new Projet();
 
         $form = $this->createForm(ProjetType::class, $projet);
         $form->handleRequest($request);
 
-        if($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted() && $form->isValid()) {
             $projet->setArchive(false);
             $this->entityManager->persist($projet);
             $this->entityManager->flush();
+
             return $this->redirectToRoute('app_projet', ['id' => $projet->getId()]);
         }
 
@@ -58,11 +57,11 @@ class ProjetController extends AbstractController
 
     #[Route('/projets/{id}', name: 'app_projet')]
     public function projet(int $id): Response
-    {  
+    {
         $statuts = $this->statutRepository->findAll();
         $projet = $this->projetRepository->find($id);
 
-        if(!$projet || $projet->isArchive()) {
+        if (!$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
@@ -74,35 +73,36 @@ class ProjetController extends AbstractController
 
     #[Route('/projets/{id}/archiver', name: 'app_projet_archive')]
     public function archiverProjet(int $id): Response
-    {  
+    {
         $projet = $this->projetRepository->find($id);
 
-        if(!$projet || $projet->isArchive()) {
+        if (!$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
         $projet->setArchive(true);
         $this->entityManager->flush();
-        
+
         return $this->redirectToRoute('app_projets');
     }
 
 
     #[Route('/projets/{id}/editer', name: 'app_projet_edit')]
     public function editerProjet(int $id, Request $request): Response
-    {  
+    {
         $projet = $this->projetRepository->find($id);
 
-        if(!$projet || $projet->isArchive()) {
+        if (!$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
         $form = $this->createForm(ProjetType::class, $projet);
         $form->handleRequest($request);
 
-        if($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted() && $form->isValid()) {
             $projet->setArchive(false);
             $this->entityManager->flush();
+
             return $this->redirectToRoute('app_projet', ['id' => $projet->getId()]);
         }
 
