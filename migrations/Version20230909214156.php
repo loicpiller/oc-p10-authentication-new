@@ -30,4 +30,9 @@ final class Version20230909214156 extends AbstractMigration
         $this->addSql('ALTER TABLE tache DROP FOREIGN KEY FK_938720751B65292');
         $this->addSql('ALTER TABLE tache ADD CONSTRAINT FK_938720751B65292 FOREIGN KEY (employe_id) REFERENCES employe (id) ON UPDATE NO ACTION ON DELETE NO ACTION');
     }
+
+    public function isTransactional(): bool
+    {
+        return false;
+    }
 }

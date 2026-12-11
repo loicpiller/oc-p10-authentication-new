@@ -48,4 +48,9 @@ final class Version20230909181712 extends AbstractMigration
         $this->addSql('DROP TABLE tache');
         $this->addSql('DROP TABLE messenger_messages');
     }
+
+    public function isTransactional(): bool
+    {
+        return false;
+    }
 }
