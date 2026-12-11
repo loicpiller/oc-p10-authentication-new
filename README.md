@@ -4,9 +4,12 @@ TaskLinker est une plateforme permettant de gérer les projets de l'entreprise B
 
 ## Stack
 
+- [Symfony](https://symfony.com) 7.4 LTS
+- [Doctrine ORM](https://www.doctrine-project.org/projects/orm.html) 3
+
 L'environnement Docker est basé sur [symfony-docker](https://github.com/dunglas/symfony-docker) :
 
-- **php** : [FrankenPHP](https://frankenphp.dev) (PHP 8.3, Caddy, HTTPS automatique)
+- **php** : [FrankenPHP](https://frankenphp.dev) (PHP 8.5, Caddy, HTTPS automatique)
 - **database** : MariaDB 12.3 (LTS)
 
 ## Prérequis
@@ -44,6 +47,8 @@ Pour arrêter les conteneurs : `docker compose down --remove-orphans`.
 
 ## Configuration
 
-Les valeurs par défaut sont définies dans `.env`. Pour les surcharger en local, créer un fichier `.env.local` (non versionné).
+Les valeurs par défaut sont définies dans `.env` (et `.env.dev` / `.env.test` par environnement). Pour les surcharger en local, créer un fichier `.env.local` (non versionné).
+
+En production, `APP_SECRET` doit être fourni par une variable d'environnement.
 
 Les identifiants de la base peuvent être modifiés via les variables d'environnement `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE` et `MARIADB_VERSION` au lancement de `docker compose`.
