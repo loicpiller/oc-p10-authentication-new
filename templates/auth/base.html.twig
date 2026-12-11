@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}"/>
+{% endblock %}
+
+{% block javascripts %}{% endblock %}
+
+{% block layout %}
+    <div class="auth-page">
+        <div class="auth-header">
+            <a href="{{ path('app_welcome') }}" class="auth-logo">
+                <img src="{{ asset('img/logo.png') }}" alt="Logo TaskLinker" />
+            </a>
+        </div>
+        <main class="auth-main">
+            <section class="auth-card {% block auth_card_class %}{% endblock %}">
+                {% block auth_content %}{% endblock %}
+            </section>
+        </main>
+    </div>
+{% endblock %}

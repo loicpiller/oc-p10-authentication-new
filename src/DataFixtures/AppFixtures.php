@@ -8,11 +8,17 @@ use App\Entity\Employe;
 use App\Entity\Projet;
 use App\Entity\Tache;
 use App\Entity\Statut;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use \DateTimeImmutable;
 use \DateInterval;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        private UserPasswordHasherInterface $passwordHasher,
+    ) {
+    }
+
     public function load(ObjectManager $manager): void
     {
         // Création des statuts
@@ -36,6 +42,7 @@ class AppFixtures extends Fixture
             ->setEmail('natalie@driblet.com')
             ->setStatut('CDI')
             ->setDateArrivee(new DateTimeImmutable('2019-06-14'));
+        $employe1->setPassword($this->passwordHasher->hashPassword($employe1, 'password'));
         $manager->persist($employe1);
 
         $employe2 = new Employe();
@@ -44,6 +51,7 @@ class AppFixtures extends Fixture
             ->setEmail('demi@driblet.com')
             ->setStatut('CDD')
             ->setDateArrivee(new DateTimeImmutable('2022-09-01'));
+        $employe2->setPassword($this->passwordHasher->hashPassword($employe2, 'password'));
         $manager->persist($employe2);
 
         $employe3 = new Employe();
@@ -52,6 +60,7 @@ class AppFixtures extends Fixture
             ->setEmail('marie@driblet.com')
             ->setStatut('Freelance')
             ->setDateArrivee(new DateTimeImmutable('2021-12-20'));
+        $employe3->setPassword($this->passwordHasher->hashPassword($employe3, 'password'));
         $manager->persist($employe3);
 
         // Création des projets
