@@ -186,6 +186,18 @@ class Employe implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function isAdmin(): bool
+    {
+        return in_array('ROLE_ADMIN', $this->roles, true);
+    }
+
+    public function setAdmin(bool $admin): static
+    {
+        $this->roles = $admin ? ['ROLE_ADMIN'] : [];
+
+        return $this;
+    }
+
     public function getUserIdentifier(): string
     {
         if (null === $this->email || '' === $this->email) {
