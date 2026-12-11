@@ -6,6 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Repository\ProjetRepository;
 use App\Repository\StatutRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -34,6 +35,7 @@ class ProjetController extends AbstractController
     }
 
     #[Route('/projets/ajouter', name: 'app_projet_add')]
+    #[IsGranted('ROLE_ADMIN')]
     public function ajouterProjet(Request $request): Response
     {
         $projet = new Projet();
@@ -72,6 +74,7 @@ class ProjetController extends AbstractController
     }
 
     #[Route('/projets/{id}/archiver', name: 'app_projet_archive')]
+    #[IsGranted('ROLE_ADMIN')]
     public function archiverProjet(int $id): Response
     {
         $projet = $this->projetRepository->find($id);
@@ -88,6 +91,7 @@ class ProjetController extends AbstractController
 
 
     #[Route('/projets/{id}/editer', name: 'app_projet_edit')]
+    #[IsGranted('ROLE_ADMIN')]
     public function editerProjet(int $id, Request $request): Response
     {
         $projet = $this->projetRepository->find($id);
