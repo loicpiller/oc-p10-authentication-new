@@ -45,6 +45,20 @@ Pour arrêter les conteneurs : `docker compose down --remove-orphans`.
 | Tests | `docker compose exec php bin/phpunit` |
 | Logs | `docker compose logs -f` |
 
+## Qualité
+
+`composer qa` lance PHPCS puis PHPStan ; les deux doivent passer avant de terminer une fonctionnalité.
+
+| Action | Commande |
+| --- | --- |
+| Qualité complète : PHPCS puis PHPStan | `docker compose exec php composer qa` |
+| Vérifier le style (PHPCS) | `docker compose exec php composer cs` |
+| Corriger automatiquement le style (PHPCBF) | `docker compose exec php composer cs:fix` |
+| Analyse statique (PHPStan) | `docker compose exec php composer stan` |
+
+- **PHPStan** : niveau 10, sans baseline, avec les extensions Symfony et Doctrine, sur `src/`.
+- **PHPCS** : standard Symfony (`escapestudios/symfony2-coding-standard`), sur `src/`. Exclusions : bloc de licence (projet privé), docblocks obligatoires sur les classes et les méthodes (les types natifs et PHPStan suffisent ; un docblock n'est écrit que s'il apporte une information, comme les types génériques), et arguments sur une seule ligne (pour permettre une propriété promue par ligne dans les constructeurs).
+
 ## Configuration
 
 Les valeurs par défaut sont définies dans `.env` (et `.env.dev` / `.env.test` par environnement). Pour les surcharger en local, créer un fichier `.env.local` (non versionné).
