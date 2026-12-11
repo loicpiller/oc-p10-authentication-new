@@ -1,0 +1,17 @@
+{% extends 'auth/base.html.twig' %}
+
+{% block title %}Bienvenue - {{ parent() }}{% endblock %}
+
+{% block auth_card_class %}auth-card-welcome{% endblock %}
+
+{% block auth_content %}
+    <h1 class="auth-title">Bienvenue sur TaskLinker</h1>
+    <p class="auth-subtitle">Commencez dès maintenant - gratuitement</p>
+
+    <p class="auth-text">Vous avez déjà un compte ?</p>
+    <a href="#" class="auth-button auth-button-primary">Se connecter</a>
+
+    <div class="auth-separator">ou</div>
+
+    <a href="{{ path('app_register') }}" class="auth-button auth-button-secondary">S’inscrire</a>
+{% endblock %}
