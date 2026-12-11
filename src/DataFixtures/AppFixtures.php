@@ -8,7 +8,7 @@ use App\Entity\Employe;
 use App\Entity\Projet;
 use App\Entity\Tache;
 use App\Entity\Statut;
-use \DateTime;
+use \DateTimeImmutable;
 use \DateInterval;
 
 class AppFixtures extends Fixture
@@ -35,7 +35,7 @@ class AppFixtures extends Fixture
             ->setPrenom('Natalie')
             ->setEmail('natalie@driblet.com')
             ->setStatut('CDI')
-            ->setDateArrivee(new DateTime('2019-06-14'));
+            ->setDateArrivee(new DateTimeImmutable('2019-06-14'));
         $manager->persist($employe1);
 
         $employe2 = new Employe();
@@ -43,7 +43,7 @@ class AppFixtures extends Fixture
             ->setPrenom('Demi')
             ->setEmail('demi@driblet.com')
             ->setStatut('CDD')
-            ->setDateArrivee(new DateTime('2022-09-01'));
+            ->setDateArrivee(new DateTimeImmutable('2022-09-01'));
         $manager->persist($employe2);
 
         $employe3 = new Employe();
@@ -51,7 +51,7 @@ class AppFixtures extends Fixture
             ->setPrenom('Marie')
             ->setEmail('marie@driblet.com')
             ->setStatut('Freelance')
-            ->setDateArrivee(new DateTime('2021-12-20'));
+            ->setDateArrivee(new DateTimeImmutable('2021-12-20'));
         $manager->persist($employe3);
 
         // Création des projets
@@ -86,7 +86,7 @@ class AppFixtures extends Fixture
             ->setStatut($done)
             ->setEmploye($employe2)
             ->setProjet($projet1)
-            ->setDeadline((new DateTime())->sub(new DateInterval('P7D')));
+            ->setDeadline((new DateTimeImmutable())->sub(new DateInterval('P7D')));
         $manager->persist($tache0);
 
         $tache1 = new Tache();
@@ -102,7 +102,7 @@ class AppFixtures extends Fixture
             ->setDescription('Page employé avec liste des employés, édition, modification, suppression et création des employés')
             ->setStatut($doing)
             ->setEmploye($employe2)
-            ->setDeadline((new DateTime())->add(new DateInterval('P4D')))
+            ->setDeadline((new DateTimeImmutable())->add(new DateInterval('P4D')))
             ->setProjet($projet1);
         $manager->persist($tache2);
 
@@ -110,7 +110,7 @@ class AppFixtures extends Fixture
         $tache3->setTitre('Gestion des droits d\'accès')
             ->setDescription('Un employé ne peut accéder qu\'à ses projets')
             ->setStatut($todo)
-            ->setDeadline((new DateTime())->add(new DateInterval('P12D')))
+            ->setDeadline((new DateTimeImmutable())->add(new DateInterval('P12D')))
             ->setProjet($projet1);
         $manager->persist($tache3);
 
@@ -126,7 +126,7 @@ class AppFixtures extends Fixture
             ->setDescription('À faire sur Figma')
             ->setStatut($doing)
             ->setEmploye($employe3)
-            ->setDeadline((new DateTime())->sub(new DateInterval('P18D')))
+            ->setDeadline((new DateTimeImmutable())->sub(new DateInterval('P18D')))
             ->setProjet($projet3);
         $manager->persist($tache5);
 
@@ -141,7 +141,7 @@ class AppFixtures extends Fixture
         $tache7 = new Tache();
         $tache7->setTitre('Optimisation du référencement')
             ->setStatut($todo)
-            ->setDeadline((new DateTime())->sub(new DateInterval('P35D')))
+            ->setDeadline((new DateTimeImmutable())->sub(new DateInterval('P35D')))
             ->setProjet($projet3);
         $manager->persist($tache7);
 

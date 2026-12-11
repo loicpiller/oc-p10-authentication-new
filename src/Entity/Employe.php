@@ -34,9 +34,9 @@ class Employe
     #[Assert\NotBlank]
     private ?string $statut = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Assert\NotBlank]
-    private ?\DateTimeInterface $dateArrivee = null;
+    private ?\DateTimeImmutable $dateArrivee = null;
 
     #[ORM\ManyToMany(targetEntity: Projet::class, mappedBy: 'employes')]
     private Collection $projets;
@@ -99,12 +99,12 @@ class Employe
         return $this;
     }
 
-    public function getDateArrivee(): ?\DateTimeInterface
+    public function getDateArrivee(): ?\DateTimeImmutable
     {
         return $this->dateArrivee;
     }
 
-    public function setDateArrivee(?\DateTimeInterface $dateArrivee): static
+    public function setDateArrivee(?\DateTimeImmutable $dateArrivee): static
     {
         $this->dateArrivee = $dateArrivee;
 

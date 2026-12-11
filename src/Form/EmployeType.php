@@ -18,7 +18,7 @@ class EmployeType extends AbstractType
             ->add('prenom')
             ->add('email', EmailType::class)
             ->add('statut')
-            ->add('dateArrivee', DateType::class, ['widget' => 'single_text', 'label' => 'Date d\'entrée'])
+            ->add('dateArrivee', DateType::class, ['widget' => 'single_text', 'input' => 'datetime_immutable', 'label' => 'Date d\'entrée'])
         ;
     }
 
