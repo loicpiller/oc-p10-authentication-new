@@ -8,11 +8,6 @@ use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @extends ServiceEntityRepository<Tache>
- *
- * @method Tache|null find($id, $lockMode = null, $lockVersion = null)
- * @method Tache|null findOneBy(array $criteria, array $orderBy = null)
- * @method Tache[]    findAll()
- * @method Tache[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
 class TacheRepository extends ServiceEntityRepository
 {

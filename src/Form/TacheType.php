@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Tache;
 use App\Entity\Employe;
+use App\Entity\Projet;
 use App\Entity\Statut;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -13,10 +14,18 @@ use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 
+/**
+ * @extends AbstractType<Tache>
+ */
 class TacheType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $projet = $options['projet'];
+        if (!$projet instanceof Projet) {
+            throw new \LogicException('The "projet" option must be a Projet.');
+        }
+
         $builder
             ->add('titre', TextType::class, ['label' => 'Titre de la tâche'])
             ->add('description', TextareaType::class, ['required' => false])
@@ -30,7 +39,7 @@ class TacheType extends AbstractType
                 'choice_label' => function (Employe $employe): string {
                     return $employe->getPrenom().' '.$employe->getNom();
                 },
-                'choices' => $options['projet']->getEmployes(),
+                'choices' => $projet->getEmployes(),
                 'label' => 'Membre',
                 'required' => false,
             ])

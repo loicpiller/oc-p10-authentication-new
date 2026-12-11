@@ -29,7 +29,7 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/employes/{id}', name: 'app_employe')]
-    public function employe($id): Response
+    public function employe(int $id): Response
     {
         $employe = $this->employeRepository->find($id);
 
@@ -43,7 +43,7 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/employes/{id}/supprimer', name: 'app_employe_delete')]
-    public function supprimerEmploye($id): Response
+    public function supprimerEmploye(int $id): Response
     {
         $employe = $this->employeRepository->find($id);
 
@@ -58,7 +58,7 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/employes/{id}/editer', name: 'app_employe_edit')]
-    public function editerEmploye($id, Request $request): Response
+    public function editerEmploye(int $id, Request $request): Response
     {
         $employe = $this->employeRepository->find($id);
 

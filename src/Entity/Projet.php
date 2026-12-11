@@ -23,9 +23,11 @@ class Projet
     #[ORM\Column]
     private ?bool $archive = null;
 
+    /** @var Collection<int, Tache> */
     #[ORM\OneToMany(mappedBy: 'projet', targetEntity: Tache::class, orphanRemoval: true)]
     private Collection $taches;
 
+    /** @var Collection<int, Employe> */
     #[ORM\ManyToMany(targetEntity: Employe::class, inversedBy: 'projets')]
     private Collection $employes;
 

@@ -38,6 +38,7 @@ class Employe
     #[Assert\NotBlank]
     private ?\DateTimeImmutable $dateArrivee = null;
 
+    /** @var Collection<int, Projet> */
     #[ORM\ManyToMany(targetEntity: Projet::class, mappedBy: 'employes')]
     private Collection $projets;
 

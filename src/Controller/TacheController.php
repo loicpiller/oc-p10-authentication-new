@@ -42,7 +42,7 @@ class TacheController extends AbstractController
             $this->entityManager->persist($tache);
             $this->entityManager->flush();
 
-            return $this->redirectToRoute('app_projet', ['id' => $tache->getProjet()->getId()]);
+            return $this->redirectToRoute('app_projet', ['id' => $projet->getId()]);
         }
 
         return $this->render('tache/nouveau.html.twig', [
@@ -55,14 +55,16 @@ class TacheController extends AbstractController
     {
         $tache = $this->tacheRepository->find($id);
 
-        if (!$tache || $tache->getProjet()->isArchive()) {
+        $projet = $tache?->getProjet();
+
+        if (!$tache || !$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
         $this->entityManager->remove($tache);
         $this->entityManager->flush();
 
-        return $this->redirectToRoute('app_projet', ['id' => $tache->getProjet()->getId()]);
+        return $this->redirectToRoute('app_projet', ['id' => $projet->getId()]);
     }
 
 
@@ -71,17 +73,19 @@ class TacheController extends AbstractController
     {
         $tache = $this->tacheRepository->find($id);
 
-        if (!$tache || $tache->getProjet()->isArchive()) {
+        $projet = $tache?->getProjet();
+
+        if (!$tache || !$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
-        $form = $this->createForm(TacheType::class, $tache, ['projet' => $tache->getProjet()]);
+        $form = $this->createForm(TacheType::class, $tache, ['projet' => $projet]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $this->entityManager->flush();
 
-            return $this->redirectToRoute('app_projet', ['id' => $tache->getProjet()->getId()]);
+            return $this->redirectToRoute('app_projet', ['id' => $projet->getId()]);
         }
 
         return $this->render('tache/tache.html.twig', [
