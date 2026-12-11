@@ -2,11 +2,48 @@
 
 TaskLinker est une plateforme permettant de gérer les projets de l'entreprise BeWise.
 
+## Stack
+
+L'environnement Docker est basé sur [symfony-docker](https://github.com/dunglas/symfony-docker) :
+
+- **php** : [FrankenPHP](https://frankenphp.dev) (PHP 8.3, Caddy, HTTPS automatique)
+- **database** : MariaDB 12.3 (LTS)
+
+## Prérequis
+
+- [Docker Compose](https://docs.docker.com/compose/install/) v2.10 ou supérieur
+
 ## Installation
 
-1. Télécharger le projet
-2. Modifier le fichier _.env_ et renseigner vos informations de connexion à la base de données
-3. Créer la base de données avec `php bin/console doctrine:database:create`
-4. Appliquer les migrations avec `php bin/console doctirne:migrations:migrate`
-5. Insérer les fixtures avec `php bin/console doctrine:fixtures:load`
-6. Lancer le serveur
+1. Cloner le projet
+2. Construire les images :
+   ```bash
+   docker compose build --pull --no-cache
+   ```
+3. Démarrer les conteneurs :
+   ```bash
+   docker compose up --wait
+   ```
+   Au premier démarrage, les dépendances Composer sont installées et les migrations appliquées automatiquement.
+4. Insérer les fixtures :
+   ```bash
+   docker compose exec php bin/console doctrine:fixtures:load
+   ```
+5. Ouvrir https://localhost et [accepter le certificat TLS auto-généré](https://stackoverflow.com/a/15076602/1352334)
+
+Pour arrêter les conteneurs : `docker compose down --remove-orphans`.
+
+## Commandes utiles
+
+| Action | Commande |
+| --- | --- |
+| Console Symfony | `docker compose exec php bin/console <commande>` |
+| Composer | `docker compose exec php composer <commande>` |
+| Tests | `docker compose exec php bin/phpunit` |
+| Logs | `docker compose logs -f` |
+
+## Configuration
+
+Les valeurs par défaut sont définies dans `.env`. Pour les surcharger en local, créer un fichier `.env.local` (non versionné).
+
+Les identifiants de la base peuvent être modifiés via les variables d'environnement `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE` et `MARIADB_VERSION` au lancement de `docker compose`.
