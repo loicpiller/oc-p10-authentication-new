@@ -10,8 +10,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Repository\ProjetRepository;
 use App\Repository\StatutRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use App\Entity\Employe;
 use App\Entity\Projet;
 use App\Form\ProjetType;
+use App\Security\Voter\ProjetVoter;
 
 class ProjetController extends AbstractController
 {
@@ -25,9 +27,16 @@ class ProjetController extends AbstractController
     #[Route('/', name: 'app_projets')]
     public function projets(): Response
     {
-        $projets = $this->projetRepository->findBy([
-            'archive' => false,
-        ]);
+        if ($this->isGranted('ROLE_ADMIN')) {
+            $projets = $this->projetRepository->findBy([
+                'archive' => false,
+            ]);
+        } else {
+            $employe = $this->getUser();
+            $projets = $employe instanceof Employe
+                ? $employe->getProjets()->filter(fn (Projet $projet) => !$projet->isArchive())
+                : [];
+        }
 
         return $this->render('projet/liste.html.twig', [
             'projets' => $projets,
@@ -58,12 +67,12 @@ class ProjetController extends AbstractController
     }
 
     #[Route('/projets/{id}', name: 'app_projet')]
-    public function projet(int $id): Response
+    #[IsGranted(ProjetVoter::ACCES_PROJET, 'projet')]
+    public function projet(Projet $projet): Response
     {
         $statuts = $this->statutRepository->findAll();
-        $projet = $this->projetRepository->find($id);
 
-        if (!$projet || $projet->isArchive()) {
+        if ($projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
@@ -75,11 +84,9 @@ class ProjetController extends AbstractController
 
     #[Route('/projets/{id}/archiver', name: 'app_projet_archive')]
     #[IsGranted('ROLE_ADMIN')]
-    public function archiverProjet(int $id): Response
+    public function archiverProjet(Projet $projet): Response
     {
-        $projet = $this->projetRepository->find($id);
-
-        if (!$projet || $projet->isArchive()) {
+        if ($projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
@@ -92,11 +99,9 @@ class ProjetController extends AbstractController
 
     #[Route('/projets/{id}/editer', name: 'app_projet_edit')]
     #[IsGranted('ROLE_ADMIN')]
-    public function editerProjet(int $id, Request $request): Response
+    public function editerProjet(Projet $projet, Request $request): Response
     {
-        $projet = $this->projetRepository->find($id);
-
-        if (!$projet || $projet->isArchive()) {
+        if ($projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 

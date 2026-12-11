@@ -6,10 +6,11 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Repository\ProjetRepository;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Repository\StatutRepository;
-use App\Repository\TacheRepository;
+use App\Security\Voter\ProjetVoter;
 use App\Form\TacheType;
+use App\Entity\Projet;
 use App\Entity\Tache;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -17,18 +18,15 @@ class TacheController extends AbstractController
 {
 
     public function __construct(
-        private ProjetRepository $projetRepository,
-        private TacheRepository $tacheRepository,
         private EntityManagerInterface $entityManager,
     ) {
     }
 
     #[Route('/projets/{id}/taches/ajouter', name: 'app_tache_add')]
-    public function ajouterTache(int $id, Request $request): Response
+    #[IsGranted(ProjetVoter::ACCES_PROJET, 'projet')]
+    public function ajouterTache(Projet $projet, Request $request): Response
     {
-        $projet = $this->projetRepository->find($id);
-
-        if (!$projet || $projet->isArchive()) {
+        if ($projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
@@ -51,13 +49,12 @@ class TacheController extends AbstractController
     }
 
     #[Route('/taches/{id}/supprimer', name: 'app_tache_delete')]
-    public function supprimerTache(int $id): Response
+    #[IsGranted(ProjetVoter::ACCES_TACHE, 'tache')]
+    public function supprimerTache(Tache $tache): Response
     {
-        $tache = $this->tacheRepository->find($id);
+        $projet = $tache->getProjet();
 
-        $projet = $tache?->getProjet();
-
-        if (!$tache || !$projet || $projet->isArchive()) {
+        if (!$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
@@ -69,13 +66,12 @@ class TacheController extends AbstractController
 
 
     #[Route('/taches/{id}', name: 'app_tache')]
-    public function tache(int $id, Request $request): Response
+    #[IsGranted(ProjetVoter::ACCES_TACHE, 'tache')]
+    public function tache(Tache $tache, Request $request): Response
     {
-        $tache = $this->tacheRepository->find($id);
+        $projet = $tache->getProjet();
 
-        $projet = $tache?->getProjet();
-
-        if (!$tache || !$projet || $projet->isArchive()) {
+        if (!$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
 
