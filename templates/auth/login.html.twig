@@ -1,0 +1,34 @@
+{% extends 'auth/base.html.twig' %}
+
+{% block title %}Connexion - {{ parent() }}{% endblock %}
+
+{% block auth_card_class %}auth-card-login{% endblock %}
+
+{% block auth_content %}
+    <h1 class="auth-title">Se connecter</h1>
+
+    <form method="post" action="{{ path('app_login') }}" class="auth-form">
+        {% if error %}
+            <ul role="alert">
+                <li>{{ error.messageKey|trans(error.messageData, 'security') }}</li>
+            </ul>
+        {% endif %}
+
+        <div>
+            <label for="username">E-mail</label>
+            <input type="email" id="username" name="_username" value="{{ lastUsername }}" autocomplete="email" required{% if error %} aria-invalid="true"{% endif %}>
+        </div>
+        <div>
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="_password" autocomplete="current-password" required{% if error %} aria-invalid="true"{% endif %}>
+        </div>
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <button type="submit" class="auth-button auth-button-primary auth-button-block">Continuer</button>
+    </form>
+
+    <p class="auth-footnote">
+        Pas de compte ? <a href="{{ path('app_register') }}">S’inscrire</a>
+    </p>
+{% endblock %}

@@ -15,5 +15,5 @@
         <button type="submit" class="auth-button auth-button-primary auth-button-block">Continuer</button>
     {{ form_end(registrationForm) }}
 
-    <a href="#" class="auth-link">Vous avez déjà un compte ?</a>
+    <a href="{{ path('app_login') }}" class="auth-link">Vous avez déjà un compte ?</a>
 {% endblock %}
