@@ -41,7 +41,8 @@ class AppFixtures extends Fixture
             ->setPrenom('Natalie')
             ->setEmail('natalie@driblet.com')
             ->setStatut('CDI')
-            ->setDateArrivee(new DateTimeImmutable('2019-06-14'));
+            ->setDateArrivee(new DateTimeImmutable('2019-06-14'))
+            ->setAdmin(true);
         $employe1->setPassword($this->passwordHasher->hashPassword($employe1, 'password'));
         $manager->persist($employe1);
 
